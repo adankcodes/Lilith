@@ -1,0 +1,31 @@
+# Local-only SearXNG deployment for Lilith.
+name: lilith-search
+
+services:
+  core:
+    container_name: lilith-searxng
+    image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SEARXNG_PORT:-8080}:8080"
+    env_file:
+      - ./.env
+    environment:
+      SEARXNG_VALKEY_URL: valkey://valkey:6379/0
+    volumes:
+      - ./core-config/:/etc/searxng/
+      - core-data:/var/cache/searxng/
+    depends_on:
+      - valkey
+
+  valkey:
+    container_name: lilith-search-valkey
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --save 300 1 --save 60 1000 --loglevel warning
+    restart: unless-stopped
+    volumes:
+      - valkey-data:/data/
+
+volumes:
+  core-data:
+  valkey-data:

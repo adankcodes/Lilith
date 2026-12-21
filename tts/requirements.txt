@@ -1,0 +1,4 @@
+fastapi>=0.115,<1
+kokoro-onnx==0.6.1
+soundfile>=0.13,<1
+uvicorn[standard]>=0.34,<1

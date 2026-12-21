@@ -1,0 +1,26 @@
+# Local credentials and OAuth state (including archived experiments)
+credentials.json
+token.json
+**/credentials.json
+**/token.json
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Desktop frontend
+ui/node_modules/
+ui/dist/
+*.log
+
+# Local model files and runtime data
+models/
+lilith.db
+lilith.db-*
+searxng/.env
+lilith.db-shm
+lilith.db-wal
